@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Login Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                135deg, #141e30, #243b55, #6a3093
+            );
+        }
+
+        .login-box {
+            width: 350px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .options a, .signup a {
+            color: #ffd6ff;
+            text-decoration: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #a044ff, #6a3093);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(160,68,255,0.4);
+        }
+
+        .signup {
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #b9ffca;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>Welcome Back!</h1>
+        <p>Please login to your account</p>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <div id="message"></div>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#">Sign Up</a>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value;
+
+            const password =
+                document.getElementById("password").value;
+
+            if (email && password) {
+                document.getElementById("message").innerText =
+                    "Login button clicked successfully!";
+            }
+        });
+    </script>
+
+</body>
+</html>
